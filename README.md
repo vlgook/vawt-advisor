@@ -1,4 +1,4 @@
-# VAWT Advisor 7.1
+# VAWT Advisor 8.0
 
 **Pre-feasibility tool for Dospel Dragon vertical-axis wind turbines: generation & ROI estimation**
 **Інструмент попередньої оцінки генерації та ROI для вертикальних вітрогенераторів Dospel Dragon**
@@ -27,28 +27,28 @@ Built for partners and clients of **ELKO Ukraine · Project Distribution Departm
 - Save & open calculations (JSON with all parameters)
 - Export to the [backup-power TCO calculator](https://vlgook.github.io/tco-backup-power/): seasonal generation, turbine power curve, hub height and mean wind; the TCO calculator uses the curve with hourly ERA5 wind to estimate guaranteed wind output during the worst outage
 - Fully bilingual UA/EN interface, tooltips and validation (the "Model" theory page is Ukrainian-only)
-- Engineering-style design: monospaced figures, technical-documentation look
+- Material You design for phones: light and dark themes, large touch targets, Calculate button always at hand
 - Built-in changelog shown after version updates
-- Works offline (except the map) — a single HTML file, no dependencies
+- Works offline (except the map) – a single HTML file, no dependencies
 
 ### Technical details
 
 | Parameter | Value |
 |---|---|
-| Version | 7.1 |
-| Size | 169 KB |
+| Version | 8.0 |
+| Size | 210 KB |
 | Dependencies | none (map loads from CDN on demand) |
 | Compatibility | Chrome, Firefox, Safari, Edge, iOS Safari, Telegram, Teams |
 | Data storage | localStorage / sessionStorage (device-local) |
 
 ### Physical models
 
-- **Jensen (1983)** — wake with linear cone expansion
-- **Frandsen (2006)** — turbulence effect: `kw_eff = kw + 0.5 × TI`
-- **Von Mises** — statistical wind rose with concentration parameter κ
-- **Weibull** — wind speed distribution for annual generation
-- **Dabiri (Caltech, 2011)** — blockage effect for VAWT farms
-- **ERA5 reanalysis** — wind climatology (Open-Meteo API, 2015–2024)
+- **Jensen (1983)** – wake with linear cone expansion
+- **Frandsen (2006)** – turbulence effect: `kw_eff = kw + 0.5 × TI`
+- **Von Mises** – statistical wind rose with concentration parameter κ
+- **Weibull** – wind speed distribution for annual generation
+- **Dabiri (Caltech, 2011)** – blockage effect for VAWT farms
+- **ERA5 reanalysis** – wind climatology (Open-Meteo API, 2015–2024)
 
 Accuracy: ±20–30% (pre-feasibility). Project decisions require an on-site wind survey.
 
@@ -73,16 +73,17 @@ Accuracy: ±20–30% (pre-feasibility). Project decisions require an on-site win
 - Вкладка «Порівняти»: до 3 конфігурацій поруч з підсвічуванням найкращих значень
 - Збереження та відкриття розрахунків (JSON з усіма параметрами)
 - Передача в [калькулятор TCO резервного живлення](https://vlgook.github.io/tco-backup-power/): сезонна генерація, крива потужності турбіни, висота осі й середній вітер; за кривою і погодинним вітром ERA5 калькулятор TCO оцінює, скільки турбіна гарантовано дає в найгірше відключення
-- Повна двомовність UA/EN: інтерфейс, тултіпи, валідація (сторінка «Модель» — українською)
-- Інженерний дизайн: моноширинні цифри, стиль технічної документації
+- Повна двомовність UA/EN: інтерфейс, тултіпи, валідація (сторінка «Модель» – українською)
+- Дизайн Material You для смартфона: світла й темна теми, великі зони натискання, кнопка «Розрахувати» завжди під пальцем
 - Журнал змін: при оновленні версії користувач бачить що саме змінилось
-- Працює офлайн (крім карти) — один HTML-файл без залежностей
+- Працює офлайн (крім карти) – один HTML-файл без залежностей
 
 ### Історія версій / Version history
 
 | Версія | Ключові зміни / Key changes |
 |---|---|
-| **7.1** | Виправлено карту вітру: у калькулятор підставляється швидкість на 10 м (раніше висота враховувалась двічі); зв’язок з калькулятором TCO резервного живлення |
+| **8.0** | Дизайн Material You для смартфона, світла й темна теми, повний переклад EN (крім сторінки «Модель»), виправлено підсвічування активного сценарію. Формули без змін |
+| 7.1 | Виправлено карту вітру: у калькулятор підставляється швидкість на 10 м (раніше висота враховувалась двічі); зв’язок з калькулятором TCO резервного живлення |
 | 7.0 | Повна двомовність UA/EN, вкладка «Порівняти», збереження розрахунку (JSON), блокування паспортних полів, інженерний редизайн, журнал змін, посилений захист вводу |
 | 6.0 | Карта ERA5, v_nominal=10 м/с (уточнення виробника), гальмування при 11 м/с, iOS/Telegram/Teams fixes |
 | 5.x | Сторінка «Модель», Frandsen TI, κ=5 дефолт, мініфікація |
