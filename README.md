@@ -78,6 +78,15 @@ Accuracy: ±20–30% (pre-feasibility). Project decisions require an on-site win
 - Журнал змін: при оновленні версії користувач бачить що саме змінилось
 - Працює офлайн (крім карти) – один HTML-файл без залежностей
 
+### Автотест / Test
+
+`tests/ui_test.py` звіряє генерацію чотирьох моделей і передає результат у калькулятор TCO. Поруч має лежати репозиторій [tco-backup-power](https://github.com/vlgook/tco-backup-power). GitHub Actions запускає тест у кожному pull request.
+
+```
+pip install playwright && python -m playwright install chromium
+python tests/ui_test.py
+```
+
 ### Історія версій / Version history
 
 | Версія | Ключові зміни / Key changes |
