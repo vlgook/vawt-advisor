@@ -61,7 +61,7 @@ def last(pg, key='tco_vawt_last'):
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME') or None, args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND'])
-    ctx = b.new_context(viewport={'width': 1300, 'height': 900})
+    ctx = b.new_context(accept_downloads=True, viewport={'width': 1300, 'height': 900})
     wind = era5()
     ctx.route('**/*', lambda r: r.abort())
     ctx.route(SITE + '**', site)
@@ -119,6 +119,39 @@ with sync_playwright() as p:
     ok('після перезапуску параметри на місці', (adv.input_value('#turb_mode'), num(adv.input_value('#v_mean')), num(adv.input_value('#h_turb'))) == ('dragon1500plus', 5, 12))
     adv.click('#lang-en'); calc(adv)
     ok('англійською результат той самий', last(adv)['q'] == r['q'] and last(adv)['model'] == r['model'], last(adv))
+
+    # 6 усі налаштування переживають перезапуск, файл і порівняння
+    adv.click('#lang-ua')
+    EXTRA = {'install_type': 'pole', 'grid_type': 'offgrid', 'vat_pct': '20', 'offgrid_cost': '7.5', 'capex_eq': '300000', 'wind_mu': '60', 'sc_cons_v': '0.85', 'sc_opt_t': '1.35'}
+    KEEP = "Object.fromEntries([...document.querySelectorAll('input[type=number],input[type=hidden],select')].filter(e => e.id).map(e => [e.id, isFinite(e.value) ? +e.value : e.value]))"
+    OUT = "[calcData.E_total, calcData.fin.npv, calcData.sc.cons.fin.npv, calcData.sc.opt.fin.npv]"
+    SYNC = "document.querySelector('#kappa_btn_3').classList.contains('active') && !document.querySelector('#kappa_btn_5').classList.contains('active') && document.querySelector('#offgrid_cost_field').style.display === 'block' && document.querySelector('#channel_section').classList.contains('dim')"
+    DEFAULTS = "() => { localStorage.removeItem('d1k_v70_params'); }"
+
+    def put(pg, vals):
+        pg.evaluate("""o => { for (const k in o) { const e = document.getElementById(k); e.value = o[k];
+            for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, {bubbles: true})); } setKappa(3, kappa_btn_3); calculate(); }""", vals)
+
+    put(adv, EXTRA); keep, out = adv.evaluate(KEEP), adv.evaluate(OUT)
+    with adv.expect_download() as d: adv.evaluate('saveCalcJSON()')
+    file = d.value.path()
+    adv.evaluate('pinCurrentVariant()'); adv.wait_for_function("getCompareSlots().length === 1")
+    adv.reload()
+    now = adv.evaluate(KEEP)
+    ok('перезапуск: усі поля на місці', now == keep, {k: (v, now[k]) for k, v in keep.items() if now[k] != v})
+    ok('перезапуск: генерація, NPV і сценарії ті самі', adv.evaluate(OUT) == out, [out, adv.evaluate(OUT)])
+    ok('перезапуск: кнопка κ і поле вартості АКБ відповідають налаштуванням', adv.evaluate(SYNC))
+    for name, load in (('файл', lambda: adv.set_input_files('#load-calc-input', file)), ('порівняння', lambda: adv.evaluate('loadCompareSlot(0)'))):
+        adv.evaluate(DEFAULTS); adv.reload()
+        ok(f'{name}: перед відкриттям типові значення', adv.input_value('#grid_type') == 'grid' and adv.evaluate(OUT) != out)
+        load(); adv.wait_for_timeout(700)
+        ok(f'{name}: розрахунок відкрився таким самим', adv.evaluate(KEEP) == keep and adv.evaluate(OUT) == out, [out, adv.evaluate(OUT)])
+        ok(f'{name}: кнопка κ і поле вартості АКБ відповідають налаштуванням', adv.evaluate(SYNC))
+    # параметри, збережені версією, яка ще не знала цих полів
+    adv.evaluate("k => { const p = JSON.parse(localStorage.d1k_v70_params); k.forEach(x => delete p[x]); localStorage.d1k_v70_params = JSON.stringify(p); }",
+                 ['install_type', 'grid_type', 'vat_pct', 'offgrid_cost', 'sc_cons_v', 'sc_opt_t'])
+    adv.reload()
+    ok('старе збереження відкривається', (adv.input_value('#capex_eq'), adv.input_value('#grid_type'), adv.input_value('#wind_kappa')) == ('300000', 'grid', '3'))
 
     ok('немає помилок JS', not errs, errs[:3])
     b.close()
