@@ -15,11 +15,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # тест передає результат у справжній калькулятор TCO
+      # тест передає результат у справжній калькулятор TCO. Версію закріплено за комітом, щоб невдала зміна
+      # в tco-backup-power не робила червоним цей репозиторій; після змін формату tco_vawt_last* онови SHA
       - uses: actions/checkout@v4
         with:
           repository: vlgook/tco-backup-power
+          ref: 2fb16208723451138b629cbdfbec8e1e0f27f09a
           path: tco-backup-power
+
+      # Leaflet береться з unpkg.com з перевіркою цілісності: хеші в index.html мають збігатися з файлами на CDN,
+      # інакше браузер не завантажить карту вітру
+      - name: Leaflet SRI
+        run: |
+          set -euo pipefail
+          for f in leaflet.css leaflet.js; do
+            want=$(grep -o "leaflet@1.9.4/dist/$f\"[^>]*integrity=\"sha256-[^\"]*\|leaflet@1.9.4/dist/$f\",e.integrity=\"sha256-[^\"]*" index.html | grep -o 'sha256-[A-Za-z0-9+/=]*')
+            got="sha256-$(curl -fsSL "https://unpkg.com/leaflet@1.9.4/dist/$f" | openssl dgst -sha256 -binary | base64)"
+            echo "$f: $want / $got"; [ "$want" = "$got" ]
+          done
 
       - uses: actions/setup-python@v5
         with:
