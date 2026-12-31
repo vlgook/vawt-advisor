@@ -103,6 +103,12 @@ python tests/ui_test.py
 
 ---
 
+## License / Ліцензія
+
+[MIT](LICENSE)
+
+---
+
 ## Contact / Контакт
 
 📧 [energy@elko.ua](mailto:energy@elko.ua)
