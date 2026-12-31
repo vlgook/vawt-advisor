@@ -17,7 +17,8 @@ Built for partners and clients of **ELKO Ukraine · Project Distribution Departm
 
 ### Features
 
-- Factory power curves for all four Dragon models (19 RPM→W points, manufacturer-confirmed)
+- Factory power curves for all four Dragon models (19 RPM→W points, 23 for the 1500+; manufacturer-confirmed). For the Hybrid only wind generation is modelled, without its 140 W PV panel
+- Custom VAWT mode: any other turbine by rotor size, Cp and rated power
 - Rated power at **v = 10 m/s**, controller braking at 11 m/s
 - 📍 Mean wind speed **directly from a map** (ERA5 reanalysis 2015–2024, Open-Meteo API)
 - Jensen wake model + Frandsen (2006) turbulence correction
@@ -64,7 +65,8 @@ Accuracy: ±20–30% (pre-feasibility). Project decisions require an on-site win
 
 ### Можливості
 
-- Паспортні криві потужності всіх чотирьох моделей Dragon (19 точок RPM→W, підтверджено виробником)
+- Паспортні криві потужності всіх чотирьох моделей Dragon (19 точок RPM→W, для 1500+ 23 точки; підтверджено виробником). Для Hybrid рахується лише вітер, без сонячної панелі 140 Вт
+- Режим «Довільний VAWT»: будь-яка інша турбіна за розмірами ротора, Cp і номінальною потужністю
 - Номінальна потужність при **v = 10 м/с**, гальмування контролера при 11 м/с
 - 📍 Визначення середньої швидкості вітру **прямо з карти** (ERA5 reanalysis 2015–2024, Open-Meteo API)
 - Модель вітрової «тіні» Jensen + поправка на турбулентність Frandsen (2006)
@@ -98,6 +100,12 @@ python tests/ui_test.py
 | 5.x | Сторінка «Модель», Frandsen TI, κ=5 дефолт, мініфікація |
 | 4.x | Крос-валідація полів, нові попередження |
 | 3.x | Jensen wake, Von Mises, blockage, 4 пресети Dragon |
+
+---
+
+## License / Ліцензія
+
+[MIT](LICENSE)
 
 ---
 
